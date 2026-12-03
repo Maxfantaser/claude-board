@@ -1,0 +1,22 @@
+{
+  "env": {
+    "BOARD_SCRIPT": "cyrillic",
+    "BOARD_LANG_NAME": "Russian"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|NotebookRead",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/secret_guard.py\"" }
+        ]
+      },
+      {
+        "matcher": "Agent|Task|Bash|SendMessage|TaskCreate|TaskUpdate",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/language_guard.py\"" }
+        ]
+      }
+    ]
+  }
+}

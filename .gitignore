@@ -1,0 +1,17 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local test projects and secrets
+.claude/settings.local.json
+.claude/secret_guard.log
+/board/
+*.log

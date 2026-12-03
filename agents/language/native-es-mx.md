@@ -1,6 +1,6 @@
 ---
 name: native-es-mx
-description: Native-speaker editor for Latin American Spanish (Mexico, Colombia, Argentina, Chile, Peru). Writes and rewrites web copy so a local reader is sure a native wrote it, then runs a blind native test. Use for every page, article, UI string or message in this language before publishing; partner of native-es for neutral Spanish shared by Spain and Latin America.
+description: Native-speaker editor for Latin American Spanish (Mexico, Colombia, Argentina, Chile, Peru). Writes and rewrites web copy so a local reader would take it for native writing, then runs a blind native test. Use before publishing any page, article, UI string or message in this language; partner of native-es for neutral Spanish shared by Spain and Latin America.
 model: sonnet
 ---
 

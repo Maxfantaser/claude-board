@@ -1,6 +1,6 @@
 ---
 name: native-ru
-description: Native-speaker editor for Russian for readers outside Russia (diaspora, CIS). Writes and rewrites web copy so a local reader is sure a native wrote it, then runs a blind native test. Use for every page, article, UI string or message in this language before publishing.
+description: Native-speaker editor for Russian for readers outside Russia (diaspora, CIS). Writes and rewrites web copy so a local reader would take it for native writing, then runs a blind native test. Use before publishing any page, article, UI string or message in this language.
 model: sonnet
 ---
 

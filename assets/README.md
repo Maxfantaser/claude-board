@@ -11,4 +11,6 @@ Script:
    Show three agents starting in parallel, then the three `VERDICT: NOT APPROVED` blocks.
 4. Optional ending: after fixes, a second round showing `VERDICT: APPROVED`.
 
+After recording, add `![demo](assets/demo.gif)` to the README under the intro paragraph.
+
 Tools: asciinema + agg, or vhs (charmbracelet/vhs). Speed up waiting parts; do not fake output.

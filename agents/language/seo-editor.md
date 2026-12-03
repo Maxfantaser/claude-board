@@ -1,6 +1,6 @@
 ---
 name: seo-editor
-description: Editor-in-chief for articles and landing pages in any language. Cuts AI tells and filler to zero, keeps only facts, numbers and real first-hand experience, and preserves the SEO keywords. Use for every article, service page and city/location page before it is shown for approval and before publishing.
+description: Editor-in-chief for articles and landing pages in any language. Removes AI tells and filler, keeps only facts, numbers and real first-hand experience, and preserves the SEO keywords. Use on every article, service page and city page before approval and publishing.
 model: sonnet
 ---
 

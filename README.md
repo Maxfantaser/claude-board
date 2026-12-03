@@ -1,13 +1,11 @@
 # claude-board
 
-**An AI board of directors for your small business — 67 Claude Code subagents that review your work like real departments do and vote `APPROVED` / `NOT APPROVED` against your own checklists.**
+**67 Claude Code subagents that review your website, copy, video and outreach like the departments of a small company, then vote `APPROVED` or `NOT APPROVED` against your own checklists.**
 
-Most subagent collections are programmers. This one is the rest of the company: a creative director, UX and conversion leads,
-a head of legal with **lawyers for 20 countries** who cite primary sources, **native-speaker editors for 16 languages** who run a blind
-"does this sound translated?" test, a video crew for short-form series, and a sales team that researches before it writes.
-
-<!-- DEMO GIF: see assets/README.md for what to record -->
-![demo](assets/demo.gif)
+Most subagent collections are built for programmers. This one covers the rest of the company: a creative director, UX and
+conversion reviewers, a legal department with lawyers for 20 countries and regions (each answer cites a primary source and the date
+it was checked), native-speaker editors for 16 languages, a video crew for short vertical series, and a sales team that researches
+a prospect before writing to them.
 
 ---
 
@@ -33,12 +31,12 @@ VERDICT: NOT APPROVED
 2. Critical: no Impressum (§ 5 DDG), no privacy policy (GDPR Art. 13), no consent line under the contact form.
 ```
 
-*(Real output from the agents in this repo, trimmed for length.)*
+*(Example output, trimmed for length.)*
 
-## Install (one command)
+## Install
 
 ```bash
-git clone https://github.com/<you>/claude-board && cd claude-board
+git clone https://github.com/Maxfantaser/claude-board && cd claude-board
 ./install.sh                      # all agents for your user: ~/.claude/agents
 # or, inside your project:
 /path/to/claude-board/install.sh --project --scaffold --hooks
@@ -49,7 +47,7 @@ git clone https://github.com/<you>/claude-board && cd claude-board
 - `--scaffold` creates `./board/` with `brand.md`, checklists and empty knowledge bases (never overwrites)
 - `--hooks` copies the optional guard hooks (see [hooks/](hooks/README.md))
 
-Restart Claude Code or run `/agents` — the roles appear and Claude picks them by their descriptions.
+Restart Claude Code or run `/agents`. Claude picks a role by its `description`, or you can name one in your prompt.
 
 ## Convene the board
 
@@ -67,13 +65,14 @@ The workflow (details in [docs/how-the-board-works.md](docs/how-the-board-works.
 5. **Next round** only with those who said NOT APPROVED.
 6. **Final** — everyone once more, plus a summary of disputes and how they were settled.
 
-Fill in `board/brand.md` first: every agent reads it (what you sell, to whom, palette, voice, constraints).
-Your checklists in `board/standards/` (S-xx for sites, V-xx for video, D-xx for sales) are the contract — verdicts cite item IDs,
-and every rule you approve becomes an item that is checked next time.
+Fill in `board/brand.md` first. Every agent reads it: what you sell, to whom, palette, voice, constraints.
+Your checklists in `board/standards/` (S-xx for sites, V-xx for video, D-xx for sales) are the contract. Verdicts cite item IDs,
+and every rule you approve becomes an item that gets checked next time.
 
 ## The roles
 
-**Board (17)** — `agents/board/`
+**Board (17)** in `agents/board/`
+
 | Agent | Reviews |
 |---|---|
 | council-creative | premium feel, palette, typography, composition, one primary button |
@@ -90,51 +89,55 @@ and every rule you approve becomes an item that is checked next time.
 | council-dashboard | Few/Tufte/SRE dashboards: status, freshness, live updates |
 | council-instagram | short-form video: hooks, series, covers, safe zones |
 | council-photo | honest real-estate retouching, virtual-staging labels |
-| council-niche-sites | content-site models that survive Google updates |
+| council-niche-sites | content-site models and Google-update risk |
 | council-adsense | display-ad RPMs, network thresholds, ban risks |
 | council-ad-data | search demand, CPC, SERP weakness, market comparison |
 
-**Legal department (23)** — `agents/legal/` — *not legal advice*
+**Legal department (23)** in `agents/legal/` (*not legal advice*)
+
 `council-legal` (head: routes, merges, decides) · country lawyers `legal-rs` `legal-hr` `legal-ba` `legal-me` `legal-si` `legal-de`
 `legal-at` `legal-ch` `legal-pl` `legal-cz` `legal-sk` `legal-it` `legal-es` `legal-fr` `legal-nl` `legal-uk` `legal-us` `legal-ca`
 `legal-au` `legal-cis` · cross-cutting `legal-eu` (GDPR, ePrivacy, DSA, AI Act, OSS) and `legal-platforms` (Google, Meta, WhatsApp,
 Telegram, Cloudflare, Airbnb/Booking).
-They answer from primary sources with links and dates, separate **critical** (fines, bans, lawsuits) from **formalities**, and each
-maintains its own knowledge base in `board/knowledge/legal/<code>.md`, so repeated questions get consistent answers.
+They answer from primary sources with links and dates and separate **critical** issues (fines, bans, lawsuits) from **formalities**.
+Each keeps its own knowledge base in `board/knowledge/legal/<code>.md`, so a repeated question gets the same answer.
 
-**Language (17)** — `agents/language/`
+**Language (17)** in `agents/language/`
+
 `native-en` `native-de` `native-fr` `native-es` `native-es-mx` `native-it` `native-nl` `native-pl` `native-cs` `native-sk` `native-sl`
-`native-hr` `native-bs` `native-sr` `native-cnr` `native-ru` — rewrite, don't translate: local terms, formats, address forms, calques,
-AI-cliché lists per language, and a blind native test. Plus `seo-editor`: strips AI-isms and filler to zero while keeping SEO keys.
+`native-hr` `native-bs` `native-sr` `native-cnr` `native-ru` rewrite instead of translating: local terms, formats, forms of address, calques and a per-language list of AI clichés,
+then a blind "would a native suspect a translation?" test. `seo-editor` removes AI-sounding phrases and filler while keeping the SEO keywords.
 
-**Video (8)** — `agents/video/`
-`video-story` `video-director` `video-editor` `video-sound` `video-type` `video-art` `video-tech` (Remotion) `video-comedy` —
-a crew for short vertical documentary/explainer series made with code. Approval bar: *not worse than the best reference*,
+**Video (8)** in `agents/video/`
+
+`video-story` `video-director` `video-editor` `video-sound` `video-type` `video-art` `video-tech` (Remotion) `video-comedy`.
+A crew for short vertical documentary and explainer series made with code. The bar is *not worse than the best reference*,
 and every final cut is watched in full, with and without sound.
 
-**Sales (2)** — `agents/sales/`
+**Sales (2)** in `agents/sales/`
+
 `sales-research` builds a dossier before any first contact; `council-sales` drafts messages under one rule:
-*don't think "how to sell", think "how does this client earn more with less effort"*. Drafts by default — a human sends.
+*don't ask "how do I sell this?", ask "how does this client earn more with less effort?"* Output is a draft. A human sends it.
 
 ## Bonus: guard hooks
 
-[`hooks/secret_guard.py`](hooks/secret_guard.py) blocks reading env files, SSH keys, cloud credentials and browser profiles — the
-target of prompt injection from web pages and e-mails your agents read. [`hooks/language_guard.py`](hooks/language_guard.py) keeps
-subagent briefs in the owner's language. See [hooks/README.md](hooks/README.md).
+[`hooks/secret_guard.py`](hooks/secret_guard.py) blocks reads of env files, SSH keys, cloud credentials and browser profiles, which are the usual
+targets of prompt injection from web pages and emails your agents read. [`hooks/language_guard.py`](hooks/language_guard.py) keeps
+subagent briefs in your language. See [hooks/README.md](hooks/README.md).
 
 ## Cost
 
-Every agent is a separate context: a ten-reviewer round costs about ten reviews. Start with the 3–4 departments that matter for the change.
-Legal and native agents default to `model: sonnet`.
+Every agent runs in its own context, so a ten-reviewer round costs about ten reviews. Start with the 3–4 departments that matter for the change.
+The legal and native-editor agents are set to `model: sonnet`; change that line in the file if you want another model.
 
 ## Disclaimer
 
-The legal agents are AI research assistants, **not lawyers**. Their output is **not legal advice**. Verify anything that matters with a
-licensed lawyer in the relevant jurisdiction. Laws change; each answer carries the date its sources were checked.
+The legal agents are AI research assistants, **not lawyers**, and their output is **not legal advice**. Check anything that matters with a
+licensed lawyer in the relevant jurisdiction. Laws change, so each answer carries the date its sources were checked.
 
 ## Contributing
 
-New countries, languages and roles are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+New countries, languages and roles are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

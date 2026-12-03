@@ -1,7 +1,7 @@
 # How the board works
 
-The board is a set of Claude Code subagents that behave like the departments of a small company: a creative director, a UX lead,
-a conversion strategist, a security engineer, a head of legal with lawyers per country, native-speaker editors, a video crew and sales.
+The board is a set of Claude Code subagents that work like the departments of a small company: a creative director, a UX lead,
+a conversion strategist, a security engineer, a head of legal with a lawyer per country, native-speaker editors, a video crew and sales.
 Each one reviews work against **your** checklists and returns a verdict.
 
 ## 1. The contract: checklists, not opinions
@@ -22,8 +22,8 @@ Checklists live in your project (created by `./install.sh --project --scaffold`)
 | `board/standards/video.md` | V-xx | video-*, council-instagram, council-scene |
 | `board/standards/sales.md` | D-xx | council-sales, sales-research |
 
-Findings cite item IDs ("S-14: analytics loads before consent"). This turns taste arguments into a checklist pass/fail — and when you approve
-a new rule, you add it as an item so every future review enforces it.
+Findings cite item IDs ("S-14: analytics loads before consent"). This turns arguments about taste into a checklist pass or fail. When you approve
+a new rule, add it as an item and every later review enforces it.
 
 `board/brand.md` holds the context every agent reads first: what you sell, to whom, palette, voice, constraints ("no discounts", "no owner photo").
 
@@ -55,29 +55,29 @@ Typical line-ups:
 - **First contact with a prospect:** sales-research (dossier) → council-sales (draft) → legal-<country> (anti-spam) → native-<code>.
 - **Ad-funded content site:** council-niche-sites, council-ad-data, council-adsense, council-seo, legal-platforms.
 
-The approval bar for video and design is *"not worse than the best reference in this discipline"*, not *"better than the previous version"*.
+For video and design the bar is *"not worse than the best reference in the field"*, not *"better than the previous version"*.
 
 ## 4. The legal department
 
 - `council-legal` is the head: it routes the question to `legal-<code>` (20 countries/regions), `legal-eu` and `legal-platforms`,
-  merges the answers and decides.
-- **Critical vs not critical** is the core rule. Critical (fine, ban, lawsuit, harm to a customer) is fixed immediately.
-  A formality with no real risk at your scale is skipped or parked under "Later". Lawyers do not stall the work for perfection.
+  merges the answers and makes the call.
+- **Critical vs not critical** is the core rule. Critical (fine, ban, lawsuit, harm to a customer) gets fixed now.
+  A formality with no real risk at your scale is skipped or parked under "Later", so the lawyers never block work for the sake of perfection.
 - Every rule is cited from a **primary source** (official gazette, regulator, EUR-Lex) with a link and the date checked.
   Secondary sources are marked "(verify)".
 - Each lawyer **maintains its own knowledge base** `board/knowledge/legal/<code>.md` (Norms / Practice / Project decisions / Later)
-  and logs decisions in `board/knowledge/legal/decisions.md`. A repeated question is answered from the log, so the department gets
-  faster and more consistent over time.
+  and logs decisions in `board/knowledge/legal/decisions.md`. A repeated question is answered from the log, so answers stay consistent
+  and get faster over time.
 - Curriculum: modules 0–7 in `board/knowledge/legal/README.md` (data and cookies, e-commerce and imprint, advertising and anti-spam,
   copyright and demos, taxes for foreign sellers, industry rules, practice and disputes).
-- The human is asked only about money, signatures and documents only they have.
-- **Not legal advice.** Every answer ends with a reminder to verify with a licensed lawyer.
+- You are asked only about money, signatures and documents only you have.
+- **Not legal advice.** Every answer ends with a reminder to check with a licensed lawyer.
 
 ## 5. Native editors
 
-`native-<code>` editors do not translate — they rewrite as a local would, with local terms, formats, currency, address forms and search
+`native-<code>` editors do not translate. They rewrite the way a local would, with local terms, formats, currency, forms of address and search
 phrasing. Each ends with a **blind test**: *"Would a native reader suspect a translation or a machine? Yes/no — where exactly?"*
-Until the answer is "no", the verdict is NEEDS WORK. New clichés they find go into `board/knowledge/language/<code>.md`.
+Until the answer is "no", the verdict stays NEEDS WORK. New clichés they find go into `board/knowledge/language/<code>.md`.
 
 ## 6. Safety rules built into every agent
 
@@ -89,6 +89,6 @@ Until the answer is "no", the verdict is NEEDS WORK. New clichés they find go i
 
 ## 7. Cost control
 
-Each agent is a separate context. A full round with ten reviewers costs roughly ten times one review. Start with the 3–4 departments that
-matter for the change; widen the round only when needed. Legal and native agents default to the `sonnet` model; change the `model:` line
-in a file if you prefer otherwise.
+Each agent runs in its own context, so a full round with ten reviewers costs roughly ten times one review. Start with the 3–4 departments that
+matter for the change; widen the round only when needed. Legal and native agents are set to the `sonnet` model; change the `model:` line
+in a file if you want another one.

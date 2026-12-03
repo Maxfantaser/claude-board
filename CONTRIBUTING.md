@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping the board grow. The most valuable contributions are **new countries, new languages and sharper standards**.
+Thanks for helping the board grow. The most useful contributions are **new countries, new languages and sharper standards**.
 
 ## Add a country lawyer
 1. Copy `agents/legal/legal-de.md` to `agents/legal/legal-<code>.md`.

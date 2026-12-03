@@ -1,13 +1,16 @@
 # claude-board
 
-**67 Claude Code subagents that review your website, copy, video and outreach like the departments of a small company, then vote `APPROVED` or `NOT APPROVED` against your own checklists.**
+**A review board of 67 Claude Code subagents for everything that isn't code.**
+Give it a landing page, an article, a video script or a cold email. Design, UX, conversion, SEO, QA,
+security, legal, language, video and sales agents each check it against your checklist and return
+`APPROVED` or `NOT APPROVED` with numbered fixes.
 
 ![claude-board demo](assets/demo.gif)
 
 *Example output, trimmed.*
 
 Most subagent collections are built for programmers. This one covers the rest of the company: a creative director, UX and
-conversion reviewers, a legal department with lawyers for 20 countries and regions (each answer cites a primary source and the date
+conversion reviewers, a 23-agent legal team covering 20+ jurisdictions (each answer cites a primary source and the date
 it was checked), native-speaker editors for 16 languages, a video crew for short vertical series, and a sales team that researches
 a prospect before writing to them.
 

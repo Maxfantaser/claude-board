@@ -139,6 +139,8 @@ The legal and native-editor agents are set to `model: sonnet`; change that line 
 
 ## Disclaimer
 
+Unofficial community project, not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+
 The legal agents are AI research assistants, **not lawyers**, and their output is **not legal advice**. Check anything that matters with a
 licensed lawyer in the relevant jurisdiction. Laws change, so each answer carries the date its sources were checked.
 

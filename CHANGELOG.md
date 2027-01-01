@@ -2,6 +2,15 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2027-01-08
+
+### Added
+- `scripts/checklist.py`: `lint` checks checklist files (item format, duplicate IDs, mixed prefixes, numbering gaps), `list` prints items (`--auto` / `--manual`), `report` prints a blank PASS/FAIL table for a review round. No dependencies.
+- `docs/writing-checklist-items.md`: how to write items a reviewer can pass or fail, and how a mistake becomes an item.
+
+### Changed
+- README: link to the checklist script and the new doc.
+
 ## [0.1.0] - 2026-12-27
 
 First tagged release. Same content as the initial public version from December 3, 2026, plus README fixes.
@@ -18,4 +27,5 @@ First tagged release. Same content as the initial public version from December 3
 ### Changed
 - README: clearer header, copy edits, and a notice that this is an unofficial project, not affiliated with Anthropic.
 
+[0.2.0]: https://github.com/Maxfantaser/claude-board/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Maxfantaser/claude-board/releases/tag/v0.1.0

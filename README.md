@@ -75,6 +75,8 @@ The workflow (details in [docs/how-the-board-works.md](docs/how-the-board-works.
 Fill in `board/brand.md` first. Every agent reads it: what you sell, to whom, palette, voice, constraints.
 Your checklists in `board/standards/` (S-xx for sites, V-xx for video, D-xx for sales) are the contract. Verdicts cite item IDs,
 and every rule you approve becomes an item that gets checked next time.
+Check their format with `python3 /path/to/claude-board/scripts/checklist.py lint board/standards/*.md` (run it in your project); how to write items that can pass or fail:
+[docs/writing-checklist-items.md](docs/writing-checklist-items.md).
 
 ## The roles
 
